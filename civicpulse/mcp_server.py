@@ -1,7 +1,10 @@
 """Actual MCP server (stdio). Use only through the local trusted agent process.
 The demo registry and server-side transaction checks guard state mutations."""
 from __future__ import annotations
-from mcp.server.fastmcp import FastMCP
+try:
+ from mcp.server.fastmcp import FastMCP
+except ModuleNotFoundError:
+ from mcp.server.mcpserver import MCPServer as FastMCP
 from . import core as C
 from . import db as D
 from . import tracking as T
