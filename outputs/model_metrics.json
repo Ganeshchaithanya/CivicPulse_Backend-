@@ -1,0 +1,602 @@
+{
+  "provenance": "synthetic grouped test; not field accuracy; duplicate/priority models advisory only",
+  "metrics": {
+    "intent": {
+      "train_n": 270,
+      "validation_n": 90,
+      "test_n": 90,
+      "selected_parameter": 8,
+      "validation_trials": [
+        {
+          "parameter": 0.5,
+          "validation_macro_f1": 0.5379
+        },
+        {
+          "parameter": 2,
+          "validation_macro_f1": 0.5379
+        },
+        {
+          "parameter": 8,
+          "validation_macro_f1": 0.5446
+        },
+        {
+          "parameter": 20,
+          "validation_macro_f1": 0.5446
+        }
+      ],
+      "test_accuracy": 0.7333,
+      "test_macro_f1": 0.4736,
+      "classification_report": {
+        "clarification": {
+          "precision": 0.875,
+          "recall": 0.6363636363636364,
+          "f1-score": 0.7368421052631579,
+          "support": 11.0
+        },
+        "emergency": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "personal_service": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1-score": 0.8275862068965517,
+          "support": 17.0
+        },
+        "public_grievance": {
+          "precision": 0.6714285714285714,
+          "recall": 1.0,
+          "f1-score": 0.8034188034188035,
+          "support": 47.0
+        },
+        "status_query": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "accuracy": 0.7333333333333333,
+        "macro avg": {
+          "precision": 0.5092857142857142,
+          "recall": 0.46844919786096256,
+          "f1-score": 0.47356942311570266,
+          "support": 90.0
+        },
+        "weighted avg": {
+          "precision": 0.6464682539682539,
+          "recall": 0.7333333333333333,
+          "f1-score": 0.6659434715091097,
+          "support": 90.0
+        }
+      },
+      "labels": [
+        "clarification",
+        "emergency",
+        "personal_service",
+        "public_grievance",
+        "status_query"
+      ],
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          47,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          9,
+          0
+        ]
+      ]
+    },
+    "domain": {
+      "train_n": 180,
+      "validation_n": 60,
+      "test_n": 60,
+      "selected_parameter": 0.5,
+      "validation_trials": [
+        {
+          "parameter": 0.5,
+          "validation_macro_f1": 0.3862
+        },
+        {
+          "parameter": 2,
+          "validation_macro_f1": 0.3482
+        },
+        {
+          "parameter": 8,
+          "validation_macro_f1": 0.3482
+        },
+        {
+          "parameter": 20,
+          "validation_macro_f1": 0.3482
+        }
+      ],
+      "test_accuracy": 0.4,
+      "test_macro_f1": 0.2671,
+      "classification_report": {
+        "compliance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "electrical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "environment": {
+          "precision": 0.25,
+          "recall": 0.4,
+          "f1-score": 0.3076923076923077,
+          "support": 5.0
+        },
+        "garbage": {
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "f1-score": 0.18181818181818182,
+          "support": 10.0
+        },
+        "personal_service": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "road": {
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1-score": 0.7142857142857143,
+          "support": 5.0
+        },
+        "sewage": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1-score": 0.4,
+          "support": 5.0
+        },
+        "unknown": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.8,
+          "support": 15.0
+        },
+        "water": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 5.0
+        },
+        "accuracy": 0.4,
+        "macro avg": {
+          "precision": 0.2469135802469136,
+          "recall": 0.36296296296296293,
+          "f1-score": 0.2670884670884671,
+          "support": 60.0
+        },
+        "weighted avg": {
+          "precision": 0.36574074074074076,
+          "recall": 0.4,
+          "f1-score": 0.3488011988011988,
+          "support": 60.0
+        }
+      },
+      "labels": [
+        "compliance",
+        "electrical",
+        "environment",
+        "garbage",
+        "personal_service",
+        "road",
+        "sewage",
+        "unknown",
+        "water"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          7,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          4,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ]
+      ]
+    },
+    "scope": {
+      "train_n": 90,
+      "validation_n": 30,
+      "test_n": 30,
+      "selected_parameter": 0.5,
+      "validation_trials": [
+        {
+          "parameter": 0.5,
+          "validation_macro_f1": 1.0
+        },
+        {
+          "parameter": 2,
+          "validation_macro_f1": 1.0
+        },
+        {
+          "parameter": 8,
+          "validation_macro_f1": 1.0
+        },
+        {
+          "parameter": 20,
+          "validation_macro_f1": 1.0
+        }
+      ],
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "classification_report": {
+        "clarification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "personal_service": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "public_grievance": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "clarification",
+        "personal_service",
+        "public_grievance"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "duplicate_advisory": {
+      "train_n": 120,
+      "validation_n": 40,
+      "test_n": 40,
+      "selected_parameter": 4,
+      "validation_trials": [
+        {
+          "parameter": 2,
+          "validation_macro_f1": 0.7209
+        },
+        {
+          "parameter": 4,
+          "validation_macro_f1": 1.0
+        },
+        {
+          "parameter": 6,
+          "validation_macro_f1": 1.0
+        },
+        {
+          "parameter": 10,
+          "validation_macro_f1": 1.0
+        }
+      ],
+      "test_accuracy": 1.0,
+      "test_macro_f1": 1.0,
+      "classification_report": {
+        "linked_recurrence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "merge": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 19.0
+        },
+        "new": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 11.0
+        },
+        "review": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 5.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 40.0
+        }
+      },
+      "labels": [
+        "linked_recurrence",
+        "merge",
+        "new",
+        "review"
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5
+        ]
+      ]
+    },
+    "priority_advisory": {
+      "train_n": 90,
+      "validation_n": 30,
+      "test_n": 30,
+      "selected_parameter": 10,
+      "validation_trials": [
+        {
+          "parameter": 2,
+          "validation_macro_f1": 0.6439
+        },
+        {
+          "parameter": 4,
+          "validation_macro_f1": 0.9202
+        },
+        {
+          "parameter": 6,
+          "validation_macro_f1": 0.9737
+        },
+        {
+          "parameter": 10,
+          "validation_macro_f1": 1.0
+        }
+      ],
+      "test_accuracy": 0.9667,
+      "test_macro_f1": 0.9744,
+      "classification_report": {
+        "P0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "P1": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 8.0
+        },
+        "P2": {
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9565217391304348,
+          "support": 12.0
+        },
+        "P3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "accuracy": 0.9666666666666667,
+        "macro avg": {
+          "precision": 0.9722222222222222,
+          "recall": 0.9791666666666666,
+          "f1-score": 0.9744245524296675,
+          "support": 30.0
+        },
+        "weighted avg": {
+          "precision": 0.9703703703703703,
+          "recall": 0.9666666666666667,
+          "f1-score": 0.96692242114237,
+          "support": 30.0
+        }
+      },
+      "labels": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    }
+  }
+}

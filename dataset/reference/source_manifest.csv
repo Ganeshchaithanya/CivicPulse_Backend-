@@ -1,0 +1,11 @@
+source_id,source,source_url,role,availability_in_pack,rights_note
+SWACHHATA,Swachhata integration v2.2,https://www.swachh.city/assets/files/Integrate_With_Swachhata_App_V2.2.pdf,Indian sanitation category taxonomy,20 normalized factual category ID mappings,Reference taxonomy only; no credentials or published complaint records
+NYC311,NYC Open Data 311 2020-present,https://data.cityofnewyork.us/d/erm2-nwe9,request schema and lifecycle patterns,3 transformed secondary sample records; no direct API export,Check NYC Open Data terms; keep no exact addresses or identities
+NYC311_SAMPLE,Published NYC API probe sample,https://github.com/Pranjay-kumar/universal-data-acquisition-pipeline-skill/blob/main/case-studies/nyc-open-data-socrata-probe.md,secondary public sample of 311 data,3 factual transformed sample records,Not independently authenticated against primary API; reference only
+RDD2022,RoadDamageDetector RDD2022,https://github.com/sekilab/RoadDamageDetector,India road damage detection,4 label mappings and local VOC import script; no raw bytes,Check dataset deposit CC BY 4.0 and per-release attribution
+RDD2022_DOI,RDD2022 original deposit,https://doi.org/10.6084/m9.figshare.21431547.v1,original image archives,not downloaded,Check exact deposit license
+TACO,Trash Annotations in Context,https://github.com/pedropro/TACO,waste visual classification,8 example taxonomic transformations and local COCO import; no raw bytes,Toolkit MIT; check per-image license separately
+MASSIVE,AmazonScience MASSIVE,https://huggingface.co/datasets/AmazonScience/massive,multilingual NLU general-domain intent/slots,local JSONL import; not downloaded,Check dataset card CC BY 4.0 and attribution
+EDK,EDK-Earth/sewer-issues,https://huggingface.co/datasets/EDK-Earth/sewer-issues,sewage complaint lifecycle,local export import path only; not downloaded,Verify provider terms before redistribution
+OSM,OpenStreetMap,https://www.openstreetmap.org/copyright,road class and features near sensitive locations,local GeoJSON import; no live map data downloaded,ODbL attribution and share-alike obligations apply
+SYNTHETIC,CivicPulse generated fixtures,,agent training candidates and policy test cases,1100 original synthetic examples,Not real incidents; not verified labels or measured model scores

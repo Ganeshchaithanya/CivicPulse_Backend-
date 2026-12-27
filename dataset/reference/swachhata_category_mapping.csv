@@ -1,0 +1,21 @@
+official_category_id,normalized_source_concept,civicpulse_domain,subtype,agent_id,payment_policy
+1,dead animal removal,garbage,dead_animal,garbage_agent,free_public
+2,unclean bins,garbage,overflow_bin,garbage_agent,free_public
+3,waste dumping,garbage,heap,garbage_agent,free_public
+4,missed waste collection,garbage,missed_collection,garbage_agent,free_public
+5,missed street sweeping,garbage,street_sweeping,garbage_agent,free_public
+6,public toilet power outage,electrical,public_toilet_power,electrical_agent,free_public
+7,public toilet water shortage,water,public_toilet_supply,water_agent,free_public
+8,public toilet drainage blockage,sewage,toilet_blockage,sewage_agent,free_public
+9,public toilet cleanliness,sewage,toilet_cleanliness,sewage_agent,free_public
+10,uncovered drainage or manhole,sewage,open_manhole,sewage_agent,free_public
+11,sewer or stormwater overflow,sewage,overflow,sewage_agent,free_public
+12,standing water in public area,water,stagnant_water,water_agent,free_public
+13,improper septage disposal,sewage,unsafe_disposal,sewage_agent,free_public
+14,public debris removal,compliance,obstruction,compliance_agent,free_public
+15,open waste burning,environment,burning_waste,environment_agent,free_public
+16,open human waste complaint,sewage,public_sanitation,sewage_agent,free_public
+26,septic system overflow,sewage,septic_overflow,sewage_agent,free_public
+27,public urination site,sewage,public_sanitation,sewage_agent,free_public
+28,dirty public location,garbage,bulk_dump,garbage_agent,free_public
+29,unsafe entry into manhole,sewage,unsafe_entry,sewage_agent,free_public

@@ -1,0 +1,907 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "cases": [
+    {
+      "text": "There is a lot of garbage on the public road. We have been having trouble for three years and complaining for six months.",
+      "expected": [
+        "garbage",
+        "P1",
+        1095,
+        180,
+        true,
+        false
+      ],
+      "actual": [
+        "garbage",
+        "P1",
+        1095,
+        180,
+        true,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [
+          {
+            "kind": "reported_problem_duration",
+            "phrase": "for three years",
+            "estimated_days": 1095,
+            "precision": "reported_numeric",
+            "source": "citizen_claim_unverified"
+          },
+          {
+            "kind": "reported_complaint_duration",
+            "phrase": "for six months",
+            "estimated_days": 180,
+            "precision": "reported_numeric",
+            "source": "citizen_claim_unverified"
+          }
+        ],
+        "reported_problem_days": 1095,
+        "reported_complaint_days": 180,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [
+          "a lot of garbage"
+        ],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P1",
+        "severity": "severe",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "specific reported impact: large_extent",
+          "reported chronic issue or repeated complaint; duration/claims not independently verified"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [
+          "large_extent"
+        ],
+        "local_text_facts": [
+          "large_extent"
+        ],
+        "context_signals": {
+          "duration_evidence": [
+            {
+              "kind": "reported_problem_duration",
+              "phrase": "for three years",
+              "estimated_days": 1095,
+              "precision": "reported_numeric",
+              "source": "citizen_claim_unverified"
+            },
+            {
+              "kind": "reported_complaint_duration",
+              "phrase": "for six months",
+              "estimated_days": 180,
+              "precision": "reported_numeric",
+              "source": "citizen_claim_unverified"
+            }
+          ],
+          "reported_problem_days": 1095,
+          "reported_complaint_days": 180,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [
+            "a lot of garbage"
+          ],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": true,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "text": "There is a lump sum amount of garbage on the public street.",
+      "expected": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        true,
+        false
+      ],
+      "actual": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        true,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [
+          "lump sum amount of garbage"
+        ],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P1",
+        "severity": "severe",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "specific reported impact: large_extent"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [
+          "large_extent"
+        ],
+        "local_text_facts": [
+          "large_extent"
+        ],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [
+            "lump sum amount of garbage"
+          ],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "text": "The pothole on the public road has been here for 2 years.",
+      "expected": [
+        "road",
+        "P2",
+        730,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "road",
+        "P2",
+        730,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [
+          {
+            "kind": "reported_problem_duration",
+            "phrase": "for 2 years",
+            "estimated_days": 730,
+            "precision": "reported_numeric",
+            "source": "citizen_claim_unverified"
+          }
+        ],
+        "reported_problem_days": 730,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P2",
+        "severity": "moderate",
+        "urgency": "high",
+        "reasons": [
+          "domain baseline P3",
+          "reported chronic issue or repeated complaint; duration/claims not independently verified"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [
+            {
+              "kind": "reported_problem_duration",
+              "phrase": "for 2 years",
+              "estimated_days": 730,
+              "precision": "reported_numeric",
+              "source": "citizen_claim_unverified"
+            }
+          ],
+          "reported_problem_days": 730,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": true,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 24
+      }
+    },
+    {
+      "text": "Garbage on public street. We have been complainting from many months.",
+      "expected": [
+        "garbage",
+        "P1",
+        0,
+        60,
+        false,
+        false
+      ],
+      "actual": [
+        "garbage",
+        "P1",
+        0,
+        60,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [
+          {
+            "kind": "reported_complaint_duration",
+            "phrase": "from many months",
+            "estimated_days": 60,
+            "precision": "vague_or_approximate",
+            "source": "citizen_claim_unverified"
+          }
+        ],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 60,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P1",
+        "severity": "moderate",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "reported chronic issue or repeated complaint; duration/claims not independently verified"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [
+            {
+              "kind": "reported_complaint_duration",
+              "phrase": "from many months",
+              "estimated_days": 60,
+              "precision": "vague_or_approximate",
+              "source": "citizen_claim_unverified"
+            }
+          ],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 60,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": true,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "text": "The pothole is on public road. We complained repeatedly.",
+      "expected": [
+        "road",
+        "P2",
+        0,
+        0,
+        false,
+        true
+      ],
+      "actual": [
+        "road",
+        "P2",
+        0,
+        0,
+        false,
+        true
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": true,
+        "repeat_evidence": [
+          "we complained repeatedly"
+        ],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P2",
+        "severity": "moderate",
+        "urgency": "high",
+        "reasons": [
+          "domain baseline P3",
+          "reported chronic issue or repeated complaint; duration/claims not independently verified"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": true,
+          "repeat_evidence": [
+            "we complained repeatedly"
+          ],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": true,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 24
+      }
+    },
+    {
+      "text": "We have complained many times about garbage on the public road.",
+      "expected": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        false,
+        true
+      ],
+      "actual": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        false,
+        true
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": true,
+        "repeat_evidence": [
+          "we have complained many times about garbage on the public road"
+        ],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P1",
+        "severity": "moderate",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "reported chronic issue or repeated complaint; duration/claims not independently verified"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": true,
+          "repeat_evidence": [
+            "we have complained many times about garbage on the public road"
+          ],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": true,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "text": "There is a pothole on the public road. The road was built 10 years ago.",
+      "expected": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P3",
+        "severity": "moderate",
+        "urgency": "moderate",
+        "reasons": [
+          "domain baseline P3"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 72
+      }
+    },
+    {
+      "text": "The public streetlight stopped working yesterday. No previous complaints.",
+      "expected": [
+        "electrical",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "electrical",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P3",
+        "severity": "moderate",
+        "urgency": "moderate",
+        "reasons": [
+          "domain baseline P3"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 72
+      }
+    },
+    {
+      "text": "There is so much rubbish on the public walkway.",
+      "expected": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        true,
+        false
+      ],
+      "actual": [
+        "garbage",
+        "P1",
+        0,
+        0,
+        true,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [
+          "so much rubbish"
+        ],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P1",
+        "severity": "severe",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "specific reported impact: large_extent"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [
+          "large_extent"
+        ],
+        "local_text_facts": [
+          "large_extent"
+        ],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [
+            "so much rubbish"
+          ],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "text": "We have a pothole on public road. A lot of people are complaining.",
+      "expected": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P3",
+        "severity": "moderate",
+        "urgency": "moderate",
+        "reasons": [
+          "domain baseline P3"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 72
+      }
+    },
+    {
+      "text": "Garbage on the public road. The problem was cleared two months ago.",
+      "expected": [
+        "garbage",
+        "P2",
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "garbage",
+        "P2",
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P2",
+        "severity": "moderate",
+        "urgency": "high",
+        "reasons": [
+          "domain baseline P2"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 24
+      }
+    },
+    {
+      "text": "The public road pothole has been here for 5 days.",
+      "expected": [
+        "road",
+        "P3",
+        5,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "road",
+        "P3",
+        5,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [
+          {
+            "kind": "reported_problem_duration",
+            "phrase": "for 5 days",
+            "estimated_days": 5,
+            "precision": "reported_numeric",
+            "source": "citizen_claim_unverified"
+          }
+        ],
+        "reported_problem_days": 5,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P3",
+        "severity": "moderate",
+        "urgency": "moderate",
+        "reasons": [
+          "domain baseline P3"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [
+            {
+              "kind": "reported_problem_duration",
+              "phrase": "for 5 days",
+              "estimated_days": 5,
+              "precision": "reported_numeric",
+              "source": "citizen_claim_unverified"
+            }
+          ],
+          "reported_problem_days": 5,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 72
+      }
+    },
+    {
+      "text": "Our wedding hall needs a scheduled waste collection after the event.",
+      "expected": [
+        "personal_service",
+        null,
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "personal_service",
+        null,
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": null
+    },
+    {
+      "text": "There is a lot of this. We have been having trouble from these many years.",
+      "expected": [
+        "unknown",
+        null,
+        730,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "unknown",
+        null,
+        730,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [
+          {
+            "kind": "reported_problem_duration",
+            "phrase": "from these many years",
+            "estimated_days": 730,
+            "precision": "vague_or_approximate",
+            "source": "citizen_claim_unverified"
+          }
+        ],
+        "reported_problem_days": 730,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": null
+    },
+    {
+      "text": "There is a pothole on the public road, but we never complained for six months.",
+      "expected": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "actual": [
+        "road",
+        "P3",
+        0,
+        0,
+        false,
+        false
+      ],
+      "passed": true,
+      "signals": {
+        "duration_evidence": [],
+        "reported_problem_days": 0,
+        "reported_complaint_days": 0,
+        "reported_repeat_complaint": false,
+        "repeat_evidence": [],
+        "quantity_evidence": [],
+        "claims_verified": false
+      },
+      "risk": {
+        "priority": "P3",
+        "severity": "moderate",
+        "urgency": "moderate",
+        "reasons": [
+          "domain baseline P3"
+        ],
+        "reported_deterioration": false,
+        "immediate_hazard": false,
+        "facts": [],
+        "local_text_facts": [],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P3",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 72
+      }
+    }
+  ]
+}

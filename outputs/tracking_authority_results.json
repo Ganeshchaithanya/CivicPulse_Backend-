@@ -1,0 +1,266 @@
+{
+  "passed": 52,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Actual coordinates first go to central demo review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject wrong department transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reject unauthorized transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Central review transfers to sanitation unmapped queue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "New office receives transferred incident",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Central queue no longer owns it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Different department cannot read it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Different ward cannot read it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Duplicate still merges after authority transfer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual unique reporters and evidence files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real geo/visual/context duplicate scores persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Cannot track unassigned job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Authority can assign work",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Simulation begins explicitly labelled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Citizen sees simulation and actual destination",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Second reporter can track merged job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Unrelated resident denied exact job GPS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Different authority cannot read job GPS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Simulation cannot masquerade as live GPS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Simulation movement decreases direct distance",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Invalid tracking session rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Explicit stop removes position",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Device tracking waits for sensor fix",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Poor GPS rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Valid GPS update propagated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Public map shows approximate incident pin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Public map hides exact coordinates, worker GPS, identity and text",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Expired telemetry hidden",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Stale telemetry deleted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Completion stops location and updates citizen status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Authorized citizen receives actual timestamped workflow updates",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Completed case cannot restart tracking",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Roads department independently receives complaint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Water department independently receives complaint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Private request enters central triage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Private service routed to sanitation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Citizen accepts proposed visit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Scheduled personal service tracking works",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Other citizen cannot track private service",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Private service never appears on neighbourhood map",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sanitation all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "roads all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "water all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "electrical all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "civic_review all-wards account login",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Unmapped office can sign in",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Tracking HTTP API works for reporter",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Tracking HTTP denies other citizen",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Citizens cannot publish vehicle positions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Citizen local map HTTP API",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "API-only backend health",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

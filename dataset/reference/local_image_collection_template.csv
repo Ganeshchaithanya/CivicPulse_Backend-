@@ -1,0 +1,1 @@
+image_id,relative_path,incident_group_id,capture_time_utc,latitude_private,longitude_private,gps_accuracy_m,location_context,context_source,domain,subtype,visible_evidence,reported_claim,ownership_status,incident_status,consent_or_license,source_url,annotator_1,annotator_2,label_review

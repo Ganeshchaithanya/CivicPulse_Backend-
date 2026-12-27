@@ -1,0 +1,158 @@
+{
+  "passed": 38,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Civic case via existing agent",
+      "passed": true
+    },
+    {
+      "name": "Duplicate merged and reporters counted",
+      "passed": true
+    },
+    {
+      "name": "Correct ward queue includes report proofs",
+      "passed": true
+    },
+    {
+      "name": "Other ward has no case",
+      "passed": true
+    },
+    {
+      "name": "Other ward cannot mutate",
+      "passed": true
+    },
+    {
+      "name": "Citizen cannot read other reporter photo",
+      "passed": true
+    },
+    {
+      "name": "Authorized officer can view original photo",
+      "passed": true
+    },
+    {
+      "name": "Premature rating blocked",
+      "passed": true
+    },
+    {
+      "name": "Civic acknowledge",
+      "passed": true
+    },
+    {
+      "name": "Civic assign",
+      "passed": true
+    },
+    {
+      "name": "Civic start",
+      "passed": true
+    },
+    {
+      "name": "Civic complete",
+      "passed": true
+    },
+    {
+      "name": "Citizen sees resolved own case and proof",
+      "passed": true
+    },
+    {
+      "name": "Feedback citizen-a 5",
+      "passed": true
+    },
+    {
+      "name": "Feedback citizen-b 4",
+      "passed": true
+    },
+    {
+      "name": "Feedback citizen-a 3",
+      "passed": true
+    },
+    {
+      "name": "Ratings aggregate without duplicate inflation",
+      "passed": true
+    },
+    {
+      "name": "Ratings ward-scoped",
+      "passed": true
+    },
+    {
+      "name": "after private request quoted",
+      "passed": true
+    },
+    {
+      "name": "after officer contact",
+      "passed": true
+    },
+    {
+      "name": "after other citizen denied",
+      "passed": true
+    },
+    {
+      "name": "after appointment accepted",
+      "passed": true
+    },
+    {
+      "name": "Postpay cannot charge early",
+      "passed": true
+    },
+    {
+      "name": "after collection started",
+      "passed": true
+    },
+    {
+      "name": "after identical original refused",
+      "passed": true
+    },
+    {
+      "name": "after completion",
+      "passed": true
+    },
+    {
+      "name": "Post-work payment verified without rescheduling",
+      "passed": true
+    },
+    {
+      "name": "after service feedback",
+      "passed": true
+    },
+    {
+      "name": "before private request quoted",
+      "passed": true
+    },
+    {
+      "name": "before officer contact",
+      "passed": true
+    },
+    {
+      "name": "before other citizen denied",
+      "passed": true
+    },
+    {
+      "name": "before appointment accepted",
+      "passed": true
+    },
+    {
+      "name": "Prepayment verified",
+      "passed": true
+    },
+    {
+      "name": "before collection started",
+      "passed": true
+    },
+    {
+      "name": "before identical original refused",
+      "passed": true
+    },
+    {
+      "name": "before completion",
+      "passed": true
+    },
+    {
+      "name": "before service feedback",
+      "passed": true
+    },
+    {
+      "name": "History retains civic and both services",
+      "passed": true
+    }
+  ]
+}

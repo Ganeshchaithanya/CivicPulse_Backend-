@@ -1,0 +1,280 @@
+{
+  "passed": 40,
+  "failed": 0,
+  "tests": [
+    {
+      "test": "public complaint registered free",
+      "result": "PASS",
+      "detail": {
+        "status": "registered",
+        "priority": "P2",
+        "fee_inr": 0,
+        "evaluation": {
+          "decision": "PASS",
+          "failed_skills": [],
+          "summary": "Independent evidence and policy checks passed for proposed action (demo).",
+          "mode": "independent deterministic evaluator"
+        }
+      }
+    },
+    {
+      "test": "geolocation + image + context merge",
+      "result": "PASS",
+      "detail": [
+        {
+          "candidate_id": "CP-757BCC5FA140",
+          "distance_m": 0.0,
+          "geo_similarity": 1.0,
+          "visual_similarity": 1.0,
+          "context_similarity": 1.0,
+          "combined_score": 1.0,
+          "image_exact": true,
+          "same_asset_marker": true,
+          "conflicting_asset_marker": false,
+          "candidate_active": true,
+          "trained_advisory_action": "merge",
+          "decision": "merge",
+          "score_is_not_probability": true
+        }
+      ]
+    },
+    {
+      "test": "same citizen not double counted",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "network retry idempotent",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "different asset not incorrectly merged",
+      "result": "PASS",
+      "detail": "registered"
+    },
+    {
+      "test": "duplicate reassessed, deterioration escalates",
+      "result": "PASS",
+      "detail": {
+        "priority": "P1",
+        "severity": "severe",
+        "urgency": "critical",
+        "reasons": [
+          "domain baseline P2",
+          "specific reported impact: blocked_access",
+          "reported deterioration, needs verification"
+        ],
+        "reported_deterioration": true,
+        "immediate_hazard": false,
+        "facts": [
+          "blocked_access",
+          "worsening"
+        ],
+        "local_text_facts": [
+          "blocked_access",
+          "worsening"
+        ],
+        "context_signals": {
+          "duration_evidence": [],
+          "reported_problem_days": 0,
+          "reported_complaint_days": 0,
+          "reported_repeat_complaint": false,
+          "repeat_evidence": [],
+          "quantity_evidence": [],
+          "claims_verified": false
+        },
+        "reported_chronic_or_repeat": false,
+        "consensus_semantic_facts": [],
+        "trained_advisory_priority": "P2",
+        "priority_authority": "deterministic_policy",
+        "demo_sla_hours": 2
+      }
+    },
+    {
+      "test": "location-specific highway urgency",
+      "result": "PASS",
+      "detail": {
+        "residential": "P3",
+        "highway": "P1"
+      }
+    },
+    {
+      "test": "independent evaluator retries incorrect authority",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "ambiguous public versus private asks clarification",
+      "result": "PASS",
+      "detail": "clarify"
+    },
+    {
+      "test": "offline image-only does not fabricate defect",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "unknown jurisdiction not fabricated",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "private service tariff and vehicle",
+      "result": "PASS",
+      "detail": {
+        "status": "quoted",
+        "amount": 1800.0
+      }
+    },
+    {
+      "test": "payment requires approval",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "failed payment does not schedule",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "approved mock payment schedules with receipt",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "payment transaction idempotent",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "wrong department rejected",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "officer acknowledge",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "officer assign",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "officer start",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "completion without evidence rejected",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "reusing before-photo rejected",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "human-reviewed completion registered",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "citizen dispute reopens",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "citizen status access control",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "immediate reported hazard P0",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "second service quote",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "public emergency precedes paid collection",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "emergency resolved by authorized officer",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "monitor schedules postponed paid request",
+      "result": "PASS",
+      "detail": {
+        "escalated": [],
+        "replanned": [
+          "svc2"
+        ],
+        "demo": true
+      }
+    },
+    {
+      "test": "officer agent proposes authorized next action",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "allocated service can start",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "service completed with reviewed evidence",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "service customer can track completion",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "overdue alert once; no legal negligence claim",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "persisted audit and notification outbox",
+      "result": "PASS",
+      "detail": {
+        "events": 34,
+        "notifications": 32
+      }
+    },
+    {
+      "test": "department-specific officer queue",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "FastAPI health route",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "FastAPI role authorization",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "test": "FastAPI HTTP-to-MCP registration",
+      "result": "PASS",
+      "detail": 200
+    }
+  ]
+}

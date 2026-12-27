@@ -1,0 +1,13 @@
+source,source_label,domain,normalized_label,requires_context
+RDD2022,D00,road,longitudinal_crack,true
+RDD2022,D10,road,transverse_crack,true
+RDD2022,D20,road,alligator_crack,true
+RDD2022,D40,road,pothole_or_related_damage_verify_release,true
+TACO,clear plastic bottle,garbage,plastic,true
+TACO,single-use carrier bag,garbage,plastic,true
+TACO,drink can,garbage,metal,true
+TACO,glass bottle,garbage,glass,true
+TACO,normal paper,garbage,paper,true
+TACO,corrugated carton,garbage,cardboard,true
+TACO,disposable plastic cup,garbage,plastic,true
+TACO,unlabeled litter,garbage,unknown_waste,true

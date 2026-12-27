@@ -1,0 +1,238 @@
+{
+  "version": "DEMO-4",
+  "demo_only": true,
+  "domain_agents": {
+    "garbage": {
+      "id": "garbage_agent",
+      "department": "sanitation",
+      "baseline": "P2",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "road": {
+      "id": "road_agent",
+      "department": "roads",
+      "baseline": "P3",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "water": {
+      "id": "water_agent",
+      "department": "water",
+      "baseline": "P2",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "sewage": {
+      "id": "sewage_agent",
+      "department": "sanitation",
+      "baseline": "P2",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "electrical": {
+      "id": "electrical_agent",
+      "department": "electrical",
+      "baseline": "P3",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "compliance": {
+      "id": "compliance_agent",
+      "department": "civic_review",
+      "baseline": "P3",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    },
+    "environment": {
+      "id": "environment_agent",
+      "department": "environment",
+      "baseline": "P3",
+      "skills": [
+        "authority_lookup",
+        "search_incidents",
+        "compare_evidence",
+        "accountability_check",
+        "assess_risk",
+        "independently_evaluate",
+        "commit_complaint"
+      ]
+    }
+  },
+  "personal_service_agent": {
+    "id": "service_agent",
+    "skills": [
+      "resolve_location",
+      "quote_service",
+      "simulate_payment",
+      "service_status"
+    ]
+  },
+  "officer_agent": {
+    "id": "officer_copilot",
+    "skills": [
+      "get_incident",
+      "officer_recommendation",
+      "officer_action",
+      "officer_service_action",
+      "monitor_deadlines"
+    ]
+  },
+  "locations": [
+    {
+      "id": "DEMO-STREET",
+      "lat": 10.0,
+      "lon": 70.0,
+      "context": "residential_street",
+      "exposure": "low",
+      "road_class": "local",
+      "ward": "DEMO-01",
+      "radius_m": 120
+    },
+    {
+      "id": "DEMO-HIGHWAY",
+      "lat": 10.01,
+      "lon": 70.01,
+      "context": "national_highway",
+      "exposure": "high",
+      "road_class": "highway",
+      "ward": "DEMO-02",
+      "radius_m": 120
+    },
+    {
+      "id": "DEMO-HOSPITAL",
+      "lat": 10.02,
+      "lon": 70.02,
+      "context": "hospital_entrance",
+      "exposure": "high",
+      "road_class": "local",
+      "ward": "DEMO-03",
+      "radius_m": 120
+    },
+    {
+      "id": "DEMO-SCHOOL",
+      "lat": 10.03,
+      "lon": 70.03,
+      "context": "school_entrance",
+      "exposure": "high",
+      "road_class": "local",
+      "ward": "DEMO-04",
+      "radius_m": 120
+    },
+    {
+      "id": "DEMO-HALL",
+      "lat": 10.04,
+      "lon": 70.04,
+      "context": "event_hall",
+      "exposure": "medium",
+      "road_class": "local",
+      "ward": "DEMO-05",
+      "radius_m": 120
+    }
+  ],
+  "sla_hours": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 24,
+    "P3": 72,
+    "P4": 168
+  },
+  "tariff": {
+    "base": 200,
+    "per_kg": 6,
+    "per_km": 50,
+    "per_worker": 150
+  },
+  "duplicate": {
+    "radius_m": 75,
+    "weights": {
+      "geo": 0.35,
+      "visual": 0.35,
+      "semantic": 0.3
+    },
+    "review_threshold": 0.6,
+    "strong_threshold": 0.82,
+    "max_age_hours": 168,
+    "gps_accuracy_limit_m": 50
+  },
+  "max_retries": 2,
+  "priority_policy": {
+    "highway_road_at_least": "P1",
+    "high_exposure_at_least": "P2",
+    "sensitive_sanitation_at_least": "P1",
+    "sensitive_contexts": [
+      "hospital_entrance",
+      "school_entrance"
+    ],
+    "sensitive_domains": [
+      "garbage",
+      "sewage",
+      "water"
+    ],
+    "severe_impact_tags": [
+      "blocked_access",
+      "large_extent",
+      "overflow",
+      "service_outage",
+      "trip_hazard"
+    ],
+    "immediate_hazard_tags": [
+      "active_fire",
+      "live_electrical",
+      "open_manhole_traffic",
+      "immediate_traffic"
+    ],
+    "severe_steps": 1,
+    "deterioration_steps": 1,
+    "overdue_steps": 1,
+    "severe_max_urgency": "P1",
+    "environment_blockage_at_least": "P1",
+    "hazard_priority": "P0",
+    "chronic_duration_days": 30,
+    "chronic_reported_steps": 1,
+    "verified_repeat_reporters_threshold": 3,
+    "repeat_reporters_steps": 1
+  }
+}

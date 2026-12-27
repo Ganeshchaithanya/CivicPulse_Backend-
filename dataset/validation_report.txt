@@ -1,0 +1,11 @@
+intent: 300 rows
+scope: 150 rows
+duplicates: 200 rows
+criticality: 150 rows
+accountability: 100 rows
+evaluation: 100 rows
+service_payment: 100 rows
+officer_resolution: 50 rows
+PASS: 1150 unique examples, 230 isolated groups, {'test': 230, 'validation': 230, 'train': 690}
+
+All 6 public-source importer modes smoke-tested with temporary synthetic source-format fixtures; no external data was downloaded by tests.

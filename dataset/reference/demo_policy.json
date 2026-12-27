@@ -1,0 +1,14 @@
+{
+  "provenance":"synthetic_demo_policy_not_official",
+  "policy_version":"DEMO-1",
+  "public_grievance_fee_inr":0,
+  "priority":{"P0":"possible immediate safety threat; urgent guidance and authorized routing","P1":"critical","P2":"high","P3":"moderate","P4":"routine"},
+  "duplicate_weights_proposed":{"geo":0.35,"visual":0.35,"context":0.30},
+  "duplicate_note":"Weights not fitted. Enforce physical identity and active temporal relevance regardless of score; uncertain identity => review. Update context and priority for all reports. Count unique reporters once.",
+  "domain_priority_baselines":{"garbage":"high","road":"moderate","sewage":"high","water":"high","electrical":"context-specific","environment":"context-specific","compliance":"context-specific"},
+  "tariff":{"currency":"INR","base":200,"handling_and_disposal_per_kg":6,"travel_per_km":50,"worker_charge":150},
+  "sla_fixture_hours":24,
+  "government_offices":"All DEMO-* authority identifiers are fictitious, not actual offices.",
+  "payment_mode":"simulation",
+  "real_charge_allowed":false
+}

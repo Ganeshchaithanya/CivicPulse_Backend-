@@ -1,0 +1,130 @@
+{
+  "passed": 31,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "Read genuine JPEG GPS EXIF",
+      "passed": true
+    },
+    {
+      "name": "Southern and western signs",
+      "passed": true
+    },
+    {
+      "name": "Invalid hemisphere rejected",
+      "passed": true
+    },
+    {
+      "name": "Untagged file has no EXIF",
+      "passed": true
+    },
+    {
+      "name": "Photo automatically resolves actual coordinates",
+      "passed": true
+    },
+    {
+      "name": "Selected GPS cannot overwrite photo",
+      "passed": true
+    },
+    {
+      "name": "Fake EXIF source rejected",
+      "passed": true
+    },
+    {
+      "name": "Seeded EXIF auto resolves without manual input",
+      "passed": true
+    },
+    {
+      "name": "Accurate device GPS fallback",
+      "passed": true
+    },
+    {
+      "name": "Device GPS requires accuracy",
+      "passed": true
+    },
+    {
+      "name": "Poor GPS falls back to manual",
+      "passed": true
+    },
+    {
+      "name": "Manual pin supported",
+      "passed": true
+    },
+    {
+      "name": "Bad coordinates blocked",
+      "passed": true
+    },
+    {
+      "name": "No photo GPS/no location requests fallback",
+      "passed": true
+    },
+    {
+      "name": "Legacy unverified GPS not assigned",
+      "passed": true
+    },
+    {
+      "name": "No fictitious real jurisdiction",
+      "passed": true
+    },
+    {
+      "name": "Actual road class unknown",
+      "passed": true
+    },
+    {
+      "name": "EXIF-only public report commits",
+      "passed": true
+    },
+    {
+      "name": "EXIF duplicate merges across citizens",
+      "passed": true
+    },
+    {
+      "name": "Unmapped report routed to central review",
+      "passed": true
+    },
+    {
+      "name": "Unmapped report not routed to sanitation",
+      "passed": true
+    },
+    {
+      "name": "Device GPS report commits",
+      "passed": true
+    },
+    {
+      "name": "Manual map report commits",
+      "passed": true
+    },
+    {
+      "name": "EXIF private service produces demo quote",
+      "passed": true
+    },
+    {
+      "name": "Seeded photo assigns demo authority",
+      "passed": true
+    },
+    {
+      "name": "Commit path blocks conflicting coordinates",
+      "passed": true
+    },
+    {
+      "name": "Authenticated photo metadata preview API",
+      "passed": true
+    },
+    {
+      "name": "Untagged photo preview fallback",
+      "passed": true
+    },
+    {
+      "name": "Officer cannot access citizen intake endpoint",
+      "passed": true
+    },
+    {
+      "name": "Map pin preview API",
+      "passed": true
+    },
+    {
+      "name": "Preview does not create citizen application",
+      "passed": true
+    }
+  ]
+}

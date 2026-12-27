@@ -1,0 +1,42 @@
+{
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Backend independently serves health endpoint",
+      "passed": true
+    },
+    {
+      "name": "API root is JSON even with HTML accept header",
+      "passed": true
+    },
+    {
+      "name": "Backend does not serve frontend files",
+      "passed": true
+    },
+    {
+      "name": "Allowed frontend preflight accepts token header",
+      "passed": true
+    },
+    {
+      "name": "Allowed frontend receives config without keys",
+      "passed": true
+    },
+    {
+      "name": "Unapproved origin is rejected",
+      "passed": true
+    },
+    {
+      "name": "File origin cannot obtain CORS permission",
+      "passed": true
+    },
+    {
+      "name": "Citizen login via separate frontend origin",
+      "passed": true
+    },
+    {
+      "name": "Unauthorized authority requests still denied",
+      "passed": true
+    }
+  ]
+}
