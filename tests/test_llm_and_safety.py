@@ -14,6 +14,7 @@ PROVIDER=os.getenv("CIVICPULSE_TEST_PROVIDER","groq")
 def check(name,condition,detail=None):
  RESULTS.append({'test':name,'status':'PASS' if condition else 'FAIL','detail':detail})
  print('PASS' if condition else 'FAIL',name,flush=True)
+ if not condition:print('FAIL_DETAIL',json.dumps(detail,ensure_ascii=False,default=str),flush=True)
 def reading(domain='road',quote='pothole',intent='public_grievance',scope='public',visual='unknown',facts=None,confidence='high'):
  return {'intent':intent,'domain':domain,'scope':scope,'confidence':confidence,'domain_quote':quote,'visual_type':visual,'facts':facts or [],'clarification_question':''}
 def audit(r,decision='PASS',skills=None):
@@ -85,7 +86,8 @@ async def suite(db):
   def stages(x,y=None):return [('intent',x),('blind',y or x),('audit',audit(y or x))]
   road=reading();garbage=reading(domain='garbage',quote='Garbage',visual='waste_heap')
   roadtext='A pothole on the public road.'
-  with patch.object(llm.httpx,'AsyncClient',mock_client):
+  mock_http=patch.object(llm,'_groq_http_client',mock_client) if PROVIDER=='groq' else patch.object(llm.httpx,'AsyncClient',mock_client)
+  with mock_http:
    r=await go('only intake then final evaluator AFTER tools','road1',roadtext,'DEMO-HIGHWAY',stages(road),{'status':'registered','priority':'P1'},extra=lambda x:len([t for t in x['trace'] if t.get('name')=='final_llm_audit'])==1 and any(t.get('kind')=='skill_skipped' and t.get('name')=='compare_evidence' for t in x['trace']) and any(t.get('name')=='analyze_keywords' for t in x['trace']))
    first=r.get('context_id')
    st=await tools.call('context_status',context_id=first,citizen_id='test-a')

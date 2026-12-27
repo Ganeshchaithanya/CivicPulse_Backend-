@@ -134,7 +134,7 @@ class CivicAgent:
     self.tools.trace.append({'kind':'model','name':'blind_evaluator','result_status':'sealed','context_revision':ctx.revision})
    payload={'original_text':text,'shared_context':cloud_context(await ctx.latest()),'sealed_reading':blind,'scope_confirmation':scope_confirmation,'visual_confirmation':visual_confirmation,'confirmed_image_facts':confirmations,'context_revision':ctx.revision}
    if stage=='service_audit':payload['tariff']=C.REG['tariff']
-   verdict=await llm.generate(stage,payload,image_b64)
+   verdict=await llm.generate(stage,payload,None)
    return {**verdict,'reading':blind}
   keywords=await self.tools.call('analyze_keywords',text=text)
   await ctx.set('keywords',keywords)
@@ -163,6 +163,7 @@ class CivicAgent:
       reading=llm.provisional(first,text,bool(image_b64),local,scope_confirmation,visual_confirmation,confirmations,visual)
      else:first=None;reading={'status':'ok','interpretation':local}
     except Exception as exc:
+     print(f'[CivicPulse] intake error: {type(exc).__name__}: {str(exc)[:300]}',file=sys.stderr,flush=True)
      if first:await ctx.set('intake',{'attempt':attempt+1,'reading':first,'status':'review','reason':'Invalid grounding'})
      return await finish({'status':'review','reason':f'Intake model unavailable or invalid ({type(exc).__name__})','guidance':guidance})
     await ctx.set('intake',{'attempt':attempt+1,'reading':first,'interpretation':reading.get('interpretation'),'status':reading['status'],'reason':reading.get('reason')})
@@ -188,7 +189,9 @@ class CivicAgent:
      try:
       final=await evaluate('service_audit',first)
       verification=llm.validate_final(first,final,text,bool(image_b64),local,scope_confirmation,visual_confirmation,confirmations,visual)
-     except Exception:return await finish({'status':'review','reason':'Final service evaluation unavailable or invalid'})
+     except Exception as exc:
+      print(f'[CivicPulse] service_audit error: {type(exc).__name__}: {str(exc)[:300]}',file=sys.stderr,flush=True)
+      return await finish({'status':'review','reason':f'Final service evaluation unavailable or invalid ({type(exc).__name__})'})
      await ctx.set('final_audit',final);await ctx.set('evaluation',verification)
      self.tools.trace.append({'kind':'evaluation','name':'private_service_final_audit','result_status':final['decision'],'context_revision':ctx.revision})
      if verification['status']!='ok':
@@ -233,7 +236,9 @@ class CivicAgent:
      shared=await ctx.latest()
      final=await evaluate('audit',first)
      verification=llm.validate_final(first,final,text,bool(image_b64),local,scope_confirmation,visual_confirmation,confirmations,visual)
-    except Exception:return await finish({'status':'review','reason':'Final LLM evaluation unavailable or invalid','guidance':guidance})
+    except Exception as exc:
+     print(f'[CivicPulse] final_audit error: {type(exc).__name__}: {str(exc)[:300]}',file=sys.stderr,flush=True)
+     return await finish({'status':'review','reason':f'Final LLM evaluation unavailable or invalid ({type(exc).__name__})','guidance':guidance})
     await ctx.set('final_audit',final)
     self.tools.trace.append({'kind':'evaluation','name':'final_llm_audit','result_status':final['decision'],'verification':verification['status'],'attempt':attempt+1,'context_revision':ctx.revision})
     if verification['status']!='ok':

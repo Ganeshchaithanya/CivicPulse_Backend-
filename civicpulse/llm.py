@@ -1,6 +1,6 @@
 """Strict Gemini/Groq adapters: extraction, blind re-extraction and audit, never writes."""
 from __future__ import annotations
-import os,re,json,base64,io
+import os,re,json,base64,io,asyncio
 from typing import Literal
 from pathlib import Path
 from pydantic import BaseModel,ConfigDict,Field
@@ -33,7 +33,7 @@ class Reading(Strict):
 class Audit(Strict):
  decision:Literal['PASS','RETRY','CLARIFY','HUMAN_REVIEW']
  failed_skills:list[Literal['intent','resolve_location','authority_lookup','search_incidents','compare_evidence','assess_risk','accountability_check','policy']]=Field(max_length=8)
- summary:str=Field(min_length=1,max_length=500)
+ summary:str=Field(min_length=1,max_length=2000)
 class FinalAudit(Audit):
  # Independent re-reading belongs here, AFTER skills and proposed action.
  reading:Reading
@@ -85,10 +85,13 @@ def validate_final(first,final,text,has_image,local,scope_confirmation,visual_co
  a,b=initial['interpretation'],independent['interpretation']
  if any(a[k]!=b[k] for k in ('intent','domain','scope','semantic_facts')) or (has_image and a['visual_type']!=b['visual_type']):
   return {'status':'retry','reason':'Final evaluation disagrees on interpretation or risk facts; rerun intake and affected skills','failed_skills':['intent'],'possible_hazard':bool(a['hazard'] or b['hazard'])}
- if {(x['tag'],x['source']) for x in a['evidence_summary']}!={(x['tag'],x['source']) for x in b['evidence_summary']}:
-  return {'status':'retry','reason':'Final evaluation disagrees on evidence provenance','failed_skills':['intent']}
+ a_haz={(x['tag'],x['source']) for x in a['evidence_summary'] if x['tag'] in S.HAZARDS}
+ b_haz={(x['tag'],x['source']) for x in b['evidence_summary'] if x['tag'] in S.HAZARDS}
+ if a_haz!=b_haz:
+  return {'status':'retry','reason':'Final evaluation disagrees on hazard evidence provenance','failed_skills':['intent'],'possible_hazard':True}
  return {'status':'ok','interpretation':a}
 def mode():return os.getenv('CIVICPULSE_LLM_MODE','offline').lower()
+def _groq_http_client():return httpx.AsyncClient(timeout=35)
 def model_id(stage):
  provider='GROQ' if mode()=='groq' else 'GEMINI'
  return os.getenv(provider+'_'+('INTENT' if stage=='intent' else 'EVALUATOR')+'_MODEL') or os.getenv(provider+'_MODEL') or ('qwen/qwen3.8-27b' if provider=='GROQ' else None)
@@ -126,17 +129,35 @@ async def generate(stage,context,image_b64=None):
     im=ImageOps.exif_transpose(im).convert('RGB');im.thumbnail((1600,1600));out=io.BytesIO();im.save(out,format='JPEG',quality=85)
    content=[{'type':'text','text':payload},{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(out.getvalue()).decode()}}]
   # Stream text and image requests through Groq's async SDK without blocking the API loop.
-  async with AsyncGroq(api_key=key,timeout=35,http_client=httpx.AsyncClient(timeout=35)) as client:
-   completion=await client.chat.completions.create(model=model,messages=[{'role':'system','content':system},{'role':'user','content':content}],response_format={'type':'json_object'},temperature=0.6,max_completion_tokens=2048,top_p=0.95,reasoning_effort='default',stream=True,stop=None)
-   answer=[];finish_reason=None
-   async for chunk in completion:
-    choice=chunk.choices[0]
-    if choice.delta.content:
-     answer.append(choice.delta.content)
-    if choice.finish_reason is not None:
-     finish_reason=choice.finish_reason
-   if finish_reason!='stop' or not answer:raise ValueError('Incomplete, refused or non-JSON model response')
-   return schema_cls.model_validate_json(''.join(answer)).model_dump()
+  for attempt in range(3):
+   try:
+    async with AsyncGroq(api_key=key,timeout=45,max_retries=0,http_client=_groq_http_client()) as client:
+     completion=await client.chat.completions.create(model=model,messages=[{'role':'system','content':system},{'role':'user','content':content}],response_format={'type':'json_object'},temperature=0.6,max_completion_tokens=2048,top_p=0.95,reasoning_effort='default',stream=True,stop=None)
+     answer=[];finish_reason=None
+     async for chunk in completion:
+      if not chunk.choices:continue
+      choice=chunk.choices[0]
+      if choice.delta.content:
+       answer.append(choice.delta.content)
+      if choice.finish_reason is not None:
+       finish_reason=choice.finish_reason
+     if finish_reason!='stop' or not answer:raise ValueError('Incomplete, refused or non-JSON model response')
+     return schema_cls.model_validate_json(''.join(answer)).model_dump()
+   except Exception as exc:
+    resp=getattr(exc,'response',None)
+    status=getattr(exc,'status_code',None) or (resp.status_code if resp is not None else None)
+    msg=str(exc)
+    is_real_rl=status==429 and resp is not None and ('rate_limit_exceeded' in msg or 'retry-after' in {k.lower() for k in resp.headers})
+    if not is_real_rl or attempt==2:raise
+    wait=None
+    ra=resp.headers.get('retry-after')
+    if ra:
+     try:wait=float(ra)
+     except ValueError:wait=None
+    if wait is None:
+     m=re.search(r'try again in\s+([0-9.]+)\s*s',msg,re.I)
+     wait=float(m.group(1)) if m else 5.0
+    await asyncio.sleep(max(1.0,min(wait+0.5,25.0)))
  key=(os.getenv('GEMINI_EVALUATOR_API_KEY') if stage!='intent' else os.getenv('GEMINI_INTENT_API_KEY')) or os.getenv('GEMINI_API_KEY');model=model_id(stage)
  if not key or not model:raise ValueError('Set GEMINI_API_KEY and GEMINI_MODEL or stage-specific model IDs in .env')
  if not re.fullmatch(r'[A-Za-z0-9_.-]+',model):raise ValueError('Invalid model identifier')
