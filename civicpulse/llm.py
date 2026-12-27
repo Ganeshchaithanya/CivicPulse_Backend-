@@ -66,7 +66,10 @@ def provisional(raw,text,has_image,local,scope_confirmation,visual_confirmation=
  if not confirmed<=S.ALL_FACTS:raise ValueError('Unknown image fact confirmation')
  for f in r.facts:
   if f.source=='text':
-   if f.tag not in S.facts(text):return {'status':'review','reason':'Intake text fact lacks affirmative policy evidence','unsupported_fact_tags':[f.tag]}
+   if f.tag not in S.facts(text):
+    if f.tag in S.HAZARDS:return {'status':'review','reason':'Intake text fact lacks affirmative policy evidence','unsupported_fact_tags':[f.tag]}
+    # Non-hazard synonym whose verbatim, non-negated quote passed validated_reading: skip tag instead of rejecting the complaint.
+    continue
   elif f.tag not in S.facts(text) and f.tag not in confirmed and not (vision_result.get('impact_supported') and vision_result.get('impact')==f.tag):
    return {'status':'clarify','reason':'Confirm the proposed visible impact before it can affect priority','proposed_visual_type':r.visual_type,'proposed_visual_facts':[x.tag for x in r.facts if x.source=='image'],'possible_hazard':f.tag in S.HAZARDS}
   tags.add(f.tag);claims.append({'tag':f.tag,'source':f.source,'quote':f.quote,'basis':'text_policy' if f.source=='text' else 'citizen_or_local_vision_corroboration'})
