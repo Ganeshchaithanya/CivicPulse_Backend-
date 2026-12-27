@@ -144,7 +144,7 @@ class CivicAgent:
    await ctx.set('image',image)
    if not image['quality']['usable']:return await finish({'status':'clarify','reason':'Image quality insufficient; provide clear photo','quality':image['quality'],'guidance':guidance})
    visual=vision.local_recognize(image_b64);await ctx.set('vision',visual)
-  local=C.interpret(text)
+  local=C.interpret(text,scope_confirmation=scope_confirmation)
   if mode() not in ('offline','gemini','groq'):return await finish({'status':'review','reason':'Unsupported LLM mode'})
   if keywords.get('uncertain_hazard'):return await finish({'status':'review','reason':'Citizen expresses uncertainty about a possible immediate hazard; verify before registration','possible_hazard':True,'guidance':emergency_guidance})
   if mode() in ('gemini','groq') and not allow_cloud:return await finish({'status':'review','reason':'Cloud mode needs consent; no model or registration called','guidance':guidance})

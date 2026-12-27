@@ -22,7 +22,7 @@ def rule_domain(t):
  ds=S.domains(t)
  return ds[0] if len(ds)==1 else None
 def is_hazard(t):return bool(set(S.facts(t)) & set(S.HAZARDS))
-def interpret(t):
+def interpret(t,scope_confirmation=None):
  t=t.strip();mi,ic=predict('intent',t);md,dc=predict('domain',t);ms,sc=predict('scope',t)
  n=S.normalize(t);ds=S.domains(t);facts=S.facts(t);hazard=bool(set(facts)&set(S.HAZARDS))
  # Ownership of the reported issue matters, not mere mention of "our hall".
@@ -40,9 +40,15 @@ def interpret(t):
  elif public and (d!='unknown' or (ms=='public_grievance' and sc>=.65)):
   intent='public_grievance';d=d if d!='unknown' else ('garbage' if ms=='public_grievance' else md)
  elif d in ('road','water','sewage','electrical','compliance','environment'):intent='public_grievance'
+ elif scope_confirmation=='public' and d=='garbage':intent='public_grievance'
+ elif scope_confirmation=='private' and not public and not explicit_public_waste and d in ('unknown','garbage'):intent='personal_service';d='personal_service'
  elif mi=='personal_service' and ic>=.80 and ms=='personal_service' and sc>=.75 and not public:intent='personal_service';d='personal_service'
  else:intent='clarification';d='unknown'
- q='Please confirm whether this is a public issue or a dedicated private pickup, and describe the problem. Report separate unrelated defects individually.' if intent=='clarification' else None
+ if intent!='clarification':q=None
+ elif len(ds)>1:q='Multiple issue types were detected. Please report each separate unrelated defect individually.'
+ elif scope_confirmation=='public':q='Please describe the public issue more clearly (for example, garbage, road damage, water leak, sewage, electrical defect, or environmental hazard).'
+ elif scope_confirmation=='private':q='Please describe the items or waste you need collected for this private pickup.'
+ else:q='Please confirm whether this is a public issue or a dedicated private pickup, and describe the problem. Report separate unrelated defects individually.'
  return {'intent':intent,'domain':d,'hazard':hazard,'question':q,'model_predictions':{'intent':[mi,ic],'domain':[md,dc],'scope':[ms,sc]},'classification_source':'local evidence rules + trained classifiers','evidence_type':'citizen-reported','local_facts':facts,'scope':'public' if intent in ('public_grievance','emergency') else 'private' if intent=='personal_service' else 'unknown','domain_candidates':ds,'keyword_evidence':S.keyword_evidence(t),'context_signals':S.context_signals(t,d)}
 def haversine(lat,lon,la,lo):
  p1,p2=math.radians(lat),math.radians(la);dp=math.radians(la-lat);dl=math.radians(lo-lon);a=math.sin(dp/2)**2+math.cos(p1)*math.cos(p2)*math.sin(dl/2)**2
