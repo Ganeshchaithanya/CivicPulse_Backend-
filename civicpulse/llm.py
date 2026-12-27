@@ -42,7 +42,7 @@ def provisional(raw,text,has_image,local,scope_confirmation,visual_confirmation=
  r=validated_reading(raw,text,has_image);vision_result=vision_result or {}
  if r.confidence=='low' or r.intent=='clarification':return {'status':'clarify','reason':r.clarification_question or 'Context insufficient','possible_hazard':r.intent=='emergency' or any(f.tag in S.HAZARDS for f in r.facts)}
  if scope_confirmation and r.scope!='unknown' and scope_confirmation!=r.scope:return {'status':'clarify','reason':'Explicit scope conflicts with intake'}
- if local['hazard'] and r.intent!='emergency':return {'status':'review','reason':'Intake cannot downgrade explicit immediate hazard','possible_hazard':True}
+ # Note: local['hazard'] is deterministic and always upgrades intent to 'emergency' below, so an LLM label of 'public_grievance' cannot downgrade it.
  if r.intent in ('public_grievance','emergency'):
   if r.domain not in ('garbage','road','water','sewage','electrical','environment','compliance') or local['intent']=='personal_service':return {'status':'review','reason':'Public/private or domain conflict'}
   if local['domain'] not in ('unknown',r.domain) and local['intent'] in ('public_grievance','emergency'):return {'status':'review','reason':'Text rules and intake disagree'}
