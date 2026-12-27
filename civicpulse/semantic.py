@@ -18,9 +18,9 @@ def active_matches(text,patterns):
    spans.append(m.group())
  return list(dict.fromkeys(spans))
 DOMAIN_PATTERNS={
- 'electrical':[r'\b(?:sparks?|sparking|exposed (?:electrical )?(?:wires?|cables?)|electric shock|no electricity|electricity|street\s*(?:lights?|lamps?)|utility pole|electrical cable|bijli|power line)\b'],
+ 'electrical':[r'\b(?:sparks?|sparking|exposed (?:electrical )?(?:wires?|cables?)|electric(?:al)? shock|no electricity|electricity|street\s*(?:lights?|lamps?)|utility pole|electrical cable|bijli|power line|electric(?:al)?\s+(?:block|box|panel|pole|board|meter|blast|fire|fault|hazard)|transformer|short\s*circuit)\b',r'\b(?:electric(?:al)?|transformer|power|pole|panel|box|block).{0,25}\b(?:blast(?:ed|ing)?|explod(?:e|ed|ing)|explosion|burst|short\s*circuit|burnt?|caught fire)\b'],
  'sewage':[r'\b(?:sewage|sewers?|septic|manholes?|storm drain|drain\s*(?:water|overflow|blocked)|drain.*(?:blocked|clogged|overflowing|overflow)|nali|culvert)\b'],
- 'road':[r'\b(?:potholes?|road damage|broken asphalt|road cracks?|long cracks.*road|gaddha|paving slabs?|footpath.*(?:broken|loose)|crater.*asphalt|tarmac.*(?:crumbled|damaged)|road (?:surface|material|cave-in|depression)|broken tiles.*footpath)\b',r'ಗುಂಡಿ'],
+ 'road':[r'\b(?:potholes?|pot\s+holes?|sink\s*holes?|road damage|damaged road|broken road|broken asphalt|road cracks?|long cracks.*road|gaddha|paving slabs?|footpath.*(?:broken|loose)|crater.*asphalt|tarmac.*(?:crumbled|damaged)|road (?:surface|material|cave-in|depression)|broken tiles.*footpath)\b',r'ಗುಂಡಿ'],
  'environment':[r'\b(?:burning (?:garbage|waste|rubbish)|(?:garbage|waste|rubbish|heap).{0,25}(?:burning|ablaze)|smoke.*spread|fallen (?:tree|branch)|tree has fallen|pollution|canal|stream)\b',r'ಕಸದ ರಾಶಿ ಉರಿಯುತ್ತಿದೆ'],
  'garbage':[r'\b(?:garbage|rubbish|kachra|trash|refuse|waste|litter|dustbin|overflowing bins|uncollected waste|collection truck|sweeping|swept|dead animal|food scraps|discarded (?:plates|material)|mixed bags|plastic (?:cups|wrappers|decorations)|cardboard boxes|meal leftovers|garden cuttings|dry leaves|vegetable trimmings|packaging|old mattresses?|small debris)\b',r'ಕಸ'],
  'water':[r'\b(?:water.*(?:leak(?:s|ing|age|ed)?|supply|standing|flowing|gushing)|pipe.*(?:leak(?:s|ing|age|ed)?|burst)|pipeline burst|cracked.*pipe|tap water|stagnant water|standing water|no running water)\b'],
@@ -28,7 +28,7 @@ DOMAIN_PATTERNS={
 }
 HAZARDS={
  'active_fire':[r'\b(?:burning|ablaze|on fire|fire spreading|smoke is spreading|smoke.*spread)\b',r'ಕಸದ ರಾಶಿ ಉರಿಯುತ್ತಿದೆ'],
- 'live_electrical':[r'\b(?:spark(?:ing|s)|electrocution|electric shock|exposed (?:electrical )?(?:wires?|cables?)|live wire)\b',r'chingari'],
+ 'live_electrical':[r'\b(?:spark(?:ing|s)|electrocution|electric(?:al)? shock|exposed (?:electrical )?(?:wires?|cables?)|live wire|short\s*circuit|electric(?:al)?\s+blast)\b',r'\b(?:electric(?:al)?|transformer|power|utility pole|electric(?:al)?\s+(?:block|box|panel|board|pole)).{0,25}\b(?:blast(?:ed|ing)?|explod(?:e|ed|ing)|explosion|short\s*circuit|caught fire)\b',r'chingari'],
  'open_manhole_traffic':[r'\b(?:open|uncovered) manhole.{0,60}(?:intersection|crossing|road|traffic)\b'],
  'immediate_traffic':[r'\b(?:traffic|cars|vehicles).{0,30}(?:swerving dangerously|crashing|swerving to avoid|crash)',r'\bhighway.{0,45}(?:swerv|crash|accident)']
 }

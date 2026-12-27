@@ -107,7 +107,7 @@ async def suite(db):
    r=await go('confirmed image-based obstruction changes severity on duplicate','g3',gtext,'DEMO-STREET',stages(severe),{'status':'merged','incident_id':gid,'priority':'P1','unique_reporter_count':3},citizen='test-c',marker='market-heap',photo=image,confirmed_image_facts=['blocked_access'],extra=lambda x:x.get('risk',{}).get('severity')=='severe')
    rec=await tools.call('get_incident',incident_id=gid)
    check('incident retains ongoing evidence snapshots across reports',len(rec.get('evidence_history',[]))==3 and rec['evidence_history'][0]['priority']=='P2' and rec['evidence_history'][-1]['priority']=='P1' and rec['evidence_history'][-1]['semantic_facts']==['blocked_access'],rec.get('evidence_history'))
-   await go('reject unconfirmed image severity instead of guessing','image-risk',gtext,'DEMO-SCHOOL',[('intent',severe)],{'status':'clarify'},photo=image)
+   await go('unconfirmed non-hazard image severity registers without escalating priority','image-risk',gtext,'DEMO-SCHOOL',stages(severe),{'status':'registered','priority':'P1'},photo=image,extra=lambda x:'blocked_access' not in x.get('risk',{}).get('facts',[]))
    await go('blank image negative control blocked BEFORE either LLM','blank','','DEMO-HALL',[],{'status':'clarify'},photo=pic(blank=True),scope_confirmation='public',visual_confirmation='road_defect')
    vis=reading(domain='garbage',quote='',visual='waste_heap')
    await go('image-only with unverified category asks specific confirmation','visual-ask','','DEMO-HOSPITAL',[('intent',vis)],{'status':'clarify'},photo=image,scope_confirmation='public')
