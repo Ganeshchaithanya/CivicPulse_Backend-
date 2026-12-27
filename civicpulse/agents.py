@@ -26,8 +26,11 @@ class ToolClient:
    t=time.perf_counter()
    try:
     r=await self.session.call_tool(name,arguments)
-    if r.isError:raise MCPFailure(name,name not in self.READ_ONLY)
-    v=r.structuredContent
+    is_err=getattr(r,'isError',None)
+    if is_err is None:is_err=getattr(r,'is_error',False)
+    if is_err:raise MCPFailure(name,name not in self.READ_ONLY)
+    v=getattr(r,'structuredContent',None)
+    if v is None:v=getattr(r,'structured_content',None)
     if v is None:v=json.loads(r.content[0].text)
     if isinstance(v,dict) and set(v)=={'result'}:v=v['result']
     self.trace.append({'kind':'mcp_tool','name':name,'elapsed_ms':round((time.perf_counter()-t)*1000,2),'result_status':v.get('status',v.get('decision','ok')) if isinstance(v,dict) else 'ok','transport_attempt':attempt+1})
