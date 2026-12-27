@@ -40,7 +40,7 @@ GROQ_MODEL=qwen/qwen3.8-27b
 PAYMENT_MODE=simulation
 ```
 
-Choose a vision-capable model ID actually available in your Groq account. Optional per-role model overrides are documented in `.env.example`. The default offline mode requires no key. No actual Groq access has been tested here. The evaluator runs after the proposed action and uses a sealed blind assessment followed by validation. Neither model can directly commit complaints.
+Set the two role keys locally in `.env`; `GROQ_API_KEY` is supported as a shared fallback. The backend uses Groq's asynchronous SDK with streamed, multimodal chat completions and validates the completed JSON against local schemas. Choose a vision-capable model ID actually available in your Groq account. Optional per-role model overrides are documented in `.env.example`. The default offline mode requires no key. The included provider tests mock network calls; live Groq access must be verified separately. The evaluator runs after the proposed action and uses a sealed blind assessment followed by validation. Neither model can directly commit complaints.
 
 ## Repository structure
 

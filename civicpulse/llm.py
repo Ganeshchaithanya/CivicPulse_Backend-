@@ -113,6 +113,7 @@ async def generate(stage,context,image_b64=None):
  prompt_name={'intent':'intent.txt','blind':'blind_evaluate.txt','audit':'evaluate.txt','service_audit':'service_audit.txt'}[stage]
  schema_cls=Audit if stage in ('audit','service_audit') else Reading
  if mode()=='groq':
+  from groq import AsyncGroq
   key=os.getenv('GROQ_INTENT_API_KEY' if stage=='intent' else 'GROQ_EVALUATOR_API_KEY') or os.getenv('GROQ_API_KEY')
   model=model_id(stage)
   if not key:raise ValueError('Set GROQ_INTENT_API_KEY and GROQ_EVALUATOR_API_KEY or GROQ_API_KEY in .env')
@@ -124,14 +125,18 @@ async def generate(stage,context,image_b64=None):
    with Image.open(io.BytesIO(base64.b64decode(image_b64,validate=True))) as im:
     im=ImageOps.exif_transpose(im).convert('RGB');im.thumbnail((1600,1600));out=io.BytesIO();im.save(out,format='JPEG',quality=85)
    content=[{'type':'text','text':payload},{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(out.getvalue()).decode()}}]
-  # Vision supports JSON object mode; independent strict local schema validation rejects malformed fields.
-  body={'model':model,'messages':[{'role':'system','content':system},{'role':'user','content':content}],'response_format':{'type':'json_object'},'temperature':0,'max_completion_tokens':2048,'stream':False}
-  async with httpx.AsyncClient(timeout=35) as client:
-   response=await client.post('https://api.groq.com/openai/v1/chat/completions',headers={'Authorization':'Bearer '+key},json=body)
-   response.raise_for_status()
-   candidate=response.json()['choices'][0];message=candidate['message']
-   if candidate.get('finish_reason')!='stop' or message.get('tool_calls') or message.get('refusal') or not isinstance(message.get('content'),str):raise ValueError('Incomplete, refused or non-JSON model response')
-   return schema_cls.model_validate_json(message['content']).model_dump()
+  # Stream text and image requests through Groq's async SDK without blocking the API loop.
+  async with AsyncGroq(api_key=key,timeout=35,http_client=httpx.AsyncClient(timeout=35)) as client:
+   completion=await client.chat.completions.create(model=model,messages=[{'role':'system','content':system},{'role':'user','content':content}],response_format={'type':'json_object'},temperature=0.6,max_completion_tokens=2048,top_p=0.95,reasoning_effort='default',stream=True,stop=None)
+   answer=[];finish_reason=None
+   async for chunk in completion:
+    choice=chunk.choices[0]
+    if choice.delta.content:
+     answer.append(choice.delta.content)
+    if choice.finish_reason is not None:
+     finish_reason=choice.finish_reason
+   if finish_reason!='stop' or not answer:raise ValueError('Incomplete, refused or non-JSON model response')
+   return schema_cls.model_validate_json(''.join(answer)).model_dump()
  key=(os.getenv('GEMINI_EVALUATOR_API_KEY') if stage!='intent' else os.getenv('GEMINI_INTENT_API_KEY')) or os.getenv('GEMINI_API_KEY');model=model_id(stage)
  if not key or not model:raise ValueError('Set GEMINI_API_KEY and GEMINI_MODEL or stage-specific model IDs in .env')
  if not re.fullmatch(r'[A-Za-z0-9_.-]+',model):raise ValueError('Invalid model identifier')

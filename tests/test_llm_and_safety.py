@@ -38,7 +38,8 @@ async def suite(db):
    assert str(req.url)=='https://api.groq.com/openai/v1/chat/completions'
    assert req.headers['authorization']==('Bearer mock-intent-key' if stage=='intent' else 'Bearer mock-eval-key')
    assert body['model']==('mock/intake' if stage=='intent' else 'mock/eval')
-   assert body['response_format']=={'type':'json_object'} and body['messages'][0]['role']=='system'
+   assert body['response_format']=={'type':'json_object'} and body['messages'][0]['role']=='system' and body['stream'] is True
+   assert body['temperature']==0.6 and body['top_p']==0.95 and body['reasoning_effort']=='default'
    prompt=body['messages'][0]['content']
    from civicpulse.llm import Reading,Audit
    schema=(Audit if stage in ('audit','service_audit') else Reading).model_json_schema()
@@ -64,7 +65,12 @@ async def suite(db):
   if stage=='service_audit':assert context['shared_context']['quote_preview']['status']=='quoted'
   calls.append({'stage':stage,'context':context,'response':response})
   if isinstance(response,int):return httpx.Response(response,json={'error':'simulated outage'})
-  if PROVIDER=='groq':return httpx.Response(200,json={'choices':[{'finish_reason':'stop','message':{'content':json.dumps(response)}}]})
+  if PROVIDER=='groq':
+   model=body['model'];encoded=json.dumps(response)
+   midpoint=len(encoded)//2
+   chunks=[{'id':'mock','object':'chat.completion.chunk','created':0,'model':model,'choices':[{'index':0,'delta':{'content':encoded[:midpoint]},'finish_reason':None}]},{'id':'mock','object':'chat.completion.chunk','created':0,'model':model,'choices':[{'index':0,'delta':{'content':encoded[midpoint:]},'finish_reason':None}]},{'id':'mock','object':'chat.completion.chunk','created':0,'model':model,'choices':[{'index':0,'delta':{},'finish_reason':'stop'}]}]
+   stream=''.join('data: '+json.dumps(chunk)+'\n\n' for chunk in chunks)+'data: [DONE]\n\n'
+   return httpx.Response(200,headers={'content-type':'text/event-stream'},content=stream)
   return httpx.Response(200,json={'candidates':[{'finishReason':'STOP','content':{'parts':[{'text':json.dumps(response)}]}}]})
  def mock_client(*a,**kw):return real(*a,**kw,transport=httpx.MockTransport(handler))
  async with connect(db) as tools:
