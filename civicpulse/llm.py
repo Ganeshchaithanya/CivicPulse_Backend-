@@ -67,8 +67,7 @@ def provisional(raw,text,has_image,local,scope_confirmation,visual_confirmation=
  for f in r.facts:
   if f.source=='text':
    if f.tag not in S.facts(text):
-    if f.tag in S.HAZARDS:return {'status':'review','reason':'Intake text fact lacks affirmative policy evidence','unsupported_fact_tags':[f.tag]}
-    # Non-hazard synonym whose verbatim, non-negated quote passed validated_reading: skip tag instead of rejecting the complaint.
+    # Deterministic text policy (S.facts) is authoritative: never let an uncorroborated LLM tag escalate priority OR block registration.
     continue
   elif f.tag not in S.facts(text) and f.tag not in confirmed and not (vision_result.get('impact_supported') and vision_result.get('impact')==f.tag):
    if f.tag in S.HAZARDS:
@@ -112,7 +111,6 @@ def validated_reading(raw,text,has_image):
    if S.normalize(f.quote) not in S.normalize(text):raise ValueError('Fact quote not present verbatim')
    # Require an affirmative span including context. The local parser's negative evidence protects recognized facts.
    if re.search(r"\b(?:no longer|not|never|without|isn't|aren't|wasn't|weren't)\b",S.normalize(f.quote)) or (re.match(r'\bno\b',S.normalize(f.quote)) and f.tag!='service_outage'):raise ValueError('Negated quote cannot establish affirmative fact')
-   if f.tag in S.HAZARDS and f.tag not in S.facts(text):raise ValueError('Text hazard does not pass deterministic safety evidence')
  return r
 async def generate(stage,context,image_b64=None):
  """Use JSON Schema response format + local strict validation. API key stays local."""
