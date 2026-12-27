@@ -214,12 +214,12 @@ def commit_complaint(report:dict,plan:dict,location:dict,evaluation:dict,image_b
   original=report.get('raw_text',report['text'])
   if initial:
    from .llm import validate_final
-   v=validate_final(initial,report['final_audit'],original,bool(image_b64),C.interpret(original),report.get('scope_confirmation'),report.get('visual_confirmation'),report.get('confirmed_image_facts'),report.get('vision_result'))
+   v=validate_final(initial,report['final_audit'],original,bool(image_b64),C.interpret(original,scope_confirmation=report.get('scope_confirmation')),report.get('scope_confirmation'),report.get('visual_confirmation'),report.get('confirmed_image_facts'),report.get('vision_result'))
    if v.get('status')!='ok' or v['interpretation']['domain']!=report['domain'] or v['interpretation']['intent'] not in ('public_grievance','emergency') or v['interpretation']['semantic_facts']!=report.get('semantic_facts',[]):return {'status':'blocked','reason':'Final semantic evaluation failed deterministic replay'}
   elif report.get('semantic_facts'):return {'status':'blocked','reason':'Unsubstantiated semantic tags'}
   else:
-   v=C.interpret(original)
-   if v['domain']!=report['domain'] or v['intent'] not in ('public_grievance','emergency'):return {'status':'blocked','reason':'Local intent/domain recheck failed'}
+   v=C.interpret(original,scope_confirmation=report.get('scope_confirmation'))
+   if v['domain']!=report['domain'] or v['intent'] not in ('public_grievance','emergency'):return {'status':'blocked','reason':'Could not verify the issue category before saving. Please describe the issue clearly (for example, garbage, pothole, water leak, sewage, or electrical defect) and submit again.'}
  except (ValueError,TypeError,KeyError):return {'status':'blocked','reason':'Invalid semantic or image evidence'}
  report_id=report['report_id']
  with D.open_db() as db:
@@ -313,10 +313,10 @@ def quote_service(citizen_id:str,service_type:str,quantity_kg:float,distance_km:
    try:
     from .llm import validate_final
     if latest.get('blind_reading',{}).get('reading')!=latest['final_audit']['reading']:return {'status':'blocked','reason':'Sealed independent reading mismatch'}
-    v=validate_final(intake['reading'],latest['final_audit'],raw['text'],bool(raw.get('image_digest')),C.interpret(raw['text']),raw.get('scope_confirmation'),raw.get('visual_confirmation'),raw.get('confirmed_image_facts'),latest.get('vision',{}))
+    v=validate_final(intake['reading'],latest['final_audit'],raw['text'],bool(raw.get('image_digest')),C.interpret(raw['text'],scope_confirmation=raw.get('scope_confirmation')),raw.get('scope_confirmation'),raw.get('visual_confirmation'),raw.get('confirmed_image_facts'),latest.get('vision',{}))
     if v.get('status')!='ok' or v['interpretation']['intent']!='personal_service' or latest.get('evaluation',{}).get('status')!='ok':return {'status':'blocked','reason':'Final service audit replay failed'}
    except (ValueError,TypeError,KeyError):return {'status':'blocked','reason':'Invalid final service audit'}
-  elif C.interpret(raw['text'])['intent']!='personal_service':return {'status':'blocked','reason':'Local service intent recheck failed'}
+  elif C.interpret(raw['text'],scope_confirmation=raw.get('scope_confirmation'))['intent']!='personal_service':return {'status':'blocked','reason':'Could not confirm this as a private pickup request. Please describe the items you need collected and submit again.'}
 
   if d.execute('SELECT 1 FROM verification_cases WHERE request_id=?',(request_id,)).fetchone():return {'status':'blocked','reason':'Request already reserved for hazard verification'}
   row=d.execute('SELECT data FROM services WHERE id=?',(request_id,)).fetchone()
